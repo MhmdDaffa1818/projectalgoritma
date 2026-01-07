@@ -1,0 +1,57 @@
+PROGRAM Sistem_Penilaian_Mahasiswa
+
+DEKLARASI:
+    STRUCT Mahasiswa: nim, nama (string), nilai (float)
+    mhs: ARRAY [50] OF Mahasiswa
+    jumlah, pilihan, index, i: integer
+    total, rata: float
+    grade: char
+    jalan: boolean = true
+
+ALGORITMA:
+    INPUT jumlah
+    total = 0
+
+    // Input Data
+    FOR i = 0 TO (jumlah - 1) DO:
+        INPUT mhs[i].nim, mhs[i].nama, mhs[i].nilai
+        total = total + mhs[i].nilai
+    ENDFOR
+
+    rata = total / jumlah
+
+    // Menu Utama
+    WHILE (jalan == true) DO:
+        PRINT Menu (1. Tampilkan Semua, 2. Filter, 3. Keluar)
+        INPUT pilihan
+
+        IF pilihan == 1 THEN:
+            FOR i = 0 TO (jumlah - 1) DO:
+                TENTUKAN grade (A/B/C/D/E) berdasarkan mhs[i].nilai
+                PRINT mhs[i].nim, nama, nilai, grade
+            ENDFOR
+
+        ELSE IF pilihan == 2 THEN:
+            INPUT index
+            IF (index >= 1 AND index <= jumlah) THEN:
+                i = index - 1
+                TENTUKAN grade berdasarkan mhs[i].nilai
+                PRINT data mhs[i]
+            ELSE:
+                PRINT "Tidak Valid"
+            ENDIF
+
+        ELSE IF pilihan == 3 THEN:
+            jalan = false
+        ENDIF
+    ENDWHILE
+
+    // Output Akhir
+    PRINT rata
+    SWITCH (rata / 10):
+        CASE 8, 9, 10: PRINT "Sangat Baik"
+        CASE 7: PRINT "Baik"
+        CASE 6: PRINT "Cukup"
+        DEFAULT: PRINT "Perlu Perbaikan"
+    ENDSWITCH
+END
